@@ -1,0 +1,4 @@
+telethon
+rubpy
+APScheduler
+deep-translator
