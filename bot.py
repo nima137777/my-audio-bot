@@ -4,14 +4,14 @@ import sqlite3
 from datetime import datetime
 from telethon import TelegramClient, events, Button
 from telethon.sessions import StringSession
-from rubpy.bot import Bot
+from rubpy.bot import BotClient  # اصلاح شده
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from deep_translator import GoogleTranslator
 from flask import Flask
 from threading import Thread
 
 # ==========================================
-# اطلاعات شما (از قبل پر شده)
+# اطلاعات شما
 # ==========================================
 API_ID = 33477996
 API_HASH = '384036c640dbbdae538207e521689625'
@@ -32,7 +32,6 @@ def home():
     return "Bot is running successfully!"
 
 def run_web():
-    # رندر از پورت اختصاصی استفاده می‌کند
     port = int(os.environ.get("PORT", 8080))
     app.run(host='0.0.0.0', port=port)
 
@@ -123,6 +122,7 @@ async def process_channel(channel, client, rubika_bot, force_run=False):
                             caption_to_send += f"\n\n📝 {translated_text[:100]}..."
                             
                         try:
+                            # پارامتر type به صورت پیش‌فرض File در نظر گرفته می‌شود
                             rubika_bot.send_file(RUBIKA_CHAT_ID, file_path, caption=caption_to_send)
                             await client.send_file('me', file_path, caption=caption_to_send)
                             save_stat(channel, 'uploaded')
@@ -189,16 +189,13 @@ LANG = {
 }
 
 async def main():
-    # 1. اتصال به تلگرام (با سشن)
     client = TelegramClient(StringSession(SESSION_STRING), API_ID, API_HASH)
     await client.start()
     
-    # 2. اتصال به ربات تلگرام
     bot_client = TelegramClient('bot_session', API_ID, API_HASH)
     await bot_client.start(bot_token=TELEGRAM_BOT_TOKEN)
     
-    # 3. اتصال به روبیکا
-    rubika_bot = Bot(RUBIKA_TOKEN)
+    rubika_bot = BotClient(RUBIKA_TOKEN) # اصلاح شده
     
     me = await bot_client.get_me()
     if not get_setting('owner_id'):
@@ -311,5 +308,5 @@ async def main():
     await bot_client.run_until_disconnected()
 
 if __name__ == '__main__':
-    keep_alive() # روشن کردن وب‌سرور برای رندر
+    keep_alive() # روشن کردن وب‌سرور
     asyncio.run(main())
