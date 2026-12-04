@@ -11,7 +11,7 @@ from flask import Flask
 from threading import Thread
 
 # ==========================================
-# اطلاعات شما
+# اطلاعات شما (از قبل پر شده)
 # ==========================================
 API_ID = 33477996
 API_HASH = '384036c640dbbdae538207e521689625'
@@ -23,16 +23,17 @@ CAPTION_TEXT = "داستان ترسناک ☠️😱\n🆔 @storiScaryyy"
 SESSION_STRING = "1BJwap1sBuy9Z6k41Rra2gFV3wehW2E3DD8w298P4kittHPoUzj8NFDmxO2bWKFryvkxosqKd5Kzg478FWBLg9isV_XXq6t963k1L0NZEWJpmmtviRqGrSt_6ioNy3UWFzK5zyrJSuLe7GovJcXMxL9cmlpOz4_3NTgo3V_a34yMUJtsdG6IYg9lqk_yCXMUqa-88G03wZplaCNh9pYHN8NZN58sb1gZ_GbxxXPRbyUdX47dBctAaYHU45zsf0mv7Emgd_QYzsjaC3INpHF8S7SLwElpKnf5F-GM4AscXZAsy-hSKJjhe51pD9t0NdcfJ89wCZqtvPuB_jn8wLpTIJFZk1W3p0="
 
 # ==========================================
-# سرور وب قلابی (برای زنده نگه داشتن رندر)
+# وب‌سرور برای زنده نگه داشتن Render
 # ==========================================
 app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return "Bot is running!"
+    return "Bot is running successfully!"
 
 def run_web():
-    port = int(os.environ.get("PORT", 8000))
+    # رندر از پورت اختصاصی استفاده می‌کند
+    port = int(os.environ.get("PORT", 8080))
     app.run(host='0.0.0.0', port=port)
 
 def keep_alive():
@@ -188,12 +189,15 @@ LANG = {
 }
 
 async def main():
+    # 1. اتصال به تلگرام (با سشن)
     client = TelegramClient(StringSession(SESSION_STRING), API_ID, API_HASH)
     await client.start()
     
+    # 2. اتصال به ربات تلگرام
     bot_client = TelegramClient('bot_session', API_ID, API_HASH)
     await bot_client.start(bot_token=TELEGRAM_BOT_TOKEN)
     
+    # 3. اتصال به روبیکا
     rubika_bot = Bot(RUBIKA_TOKEN)
     
     me = await bot_client.get_me()
@@ -307,5 +311,5 @@ async def main():
     await bot_client.run_until_disconnected()
 
 if __name__ == '__main__':
-    keep_alive() # روشن کردن وب‌سرور
+    keep_alive() # روشن کردن وب‌سرور برای رندر
     asyncio.run(main())
