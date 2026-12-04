@@ -7,9 +7,11 @@ from telethon.sessions import StringSession
 from rubpy.bot import Bot
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from deep_translator import GoogleTranslator
+from flask import Flask
+from threading import Thread
 
 # ==========================================
-# اطلاعات شما (همه چیز جای‌گذاری شده)
+# اطلاعات شما
 # ==========================================
 API_ID = 33477996
 API_HASH = '384036c640dbbdae538207e521689625'
@@ -18,10 +20,29 @@ TELEGRAM_BOT_TOKEN = '9006548885:AAFMOPNJamQFX_bCyPWj9puwxKrA2rs0o1s'
 RUBIKA_TOKEN = 'DAHIAD0ZJJOBYOXLQNDLYDQQTVALMKIANRABYXTNBSZDZOOOHOAOGYDYUMCASNXS'
 RUBIKA_CHAT_ID = '@storiScaryyy'
 CAPTION_TEXT = "داستان ترسناک ☠️😱\n🆔 @storiScaryyy"
-
-# کد سشن شما
 SESSION_STRING = "1BJwap1sBuy9Z6k41Rra2gFV3wehW2E3DD8w298P4kittHPoUzj8NFDmxO2bWKFryvkxosqKd5Kzg478FWBLg9isV_XXq6t963k1L0NZEWJpmmtviRqGrSt_6ioNy3UWFzK5zyrJSuLe7GovJcXMxL9cmlpOz4_3NTgo3V_a34yMUJtsdG6IYg9lqk_yCXMUqa-88G03wZplaCNh9pYHN8NZN58sb1gZ_GbxxXPRbyUdX47dBctAaYHU45zsf0mv7Emgd_QYzsjaC3INpHF8S7SLwElpKnf5F-GM4AscXZAsy-hSKJjhe51pD9t0NdcfJ89wCZqtvPuB_jn8wLpTIJFZk1W3p0="
 
+# ==========================================
+# سرور وب قلابی (برای زنده نگه داشتن رندر)
+# ==========================================
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Bot is running!"
+
+def run_web():
+    port = int(os.environ.get("PORT", 8000))
+    app.run(host='0.0.0.0', port=port)
+
+def keep_alive():
+    t = Thread(target=run_web)
+    t.daemon = True
+    t.start()
+
+# ==========================================
+# دیتابیس
+# ==========================================
 def init_db():
     conn = sqlite3.connect('bot_database.db')
     c = conn.cursor()
@@ -49,6 +70,9 @@ def set_setting(key, value):
 
 init_db()
 
+# ==========================================
+# موتور پردازش
+# ==========================================
 async def process_channel(channel, client, rubika_bot, force_run=False):
     if channel.startswith('https://t.me/'):
         channel = channel.replace('https://t.me/', '')
@@ -137,6 +161,9 @@ async def process_all(client, rubika_bot, force_run=False):
     tasks = [process_channel(ch, client, rubika_bot, force_run) for ch in channels]
     await asyncio.gather(*tasks)
 
+# ==========================================
+# رابط کاربری
+# ==========================================
 LANG = {
     'fa': {
         'welcome': "سلام رئیس! 👋\nبه ربات خفن مولتی‌کانال خوش آمدید.",
@@ -280,4 +307,5 @@ async def main():
     await bot_client.run_until_disconnected()
 
 if __name__ == '__main__':
+    keep_alive() # روشن کردن وب‌سرور
     asyncio.run(main())
