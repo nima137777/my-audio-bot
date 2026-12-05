@@ -4,14 +4,14 @@ import sqlite3
 from datetime import datetime
 from telethon import TelegramClient, events, Button
 from telethon.sessions import StringSession
-from rubpy.bot import BotClient  # اصلاح شده
+from rubpy.bot import BotClient
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from deep_translator import GoogleTranslator
 from flask import Flask
 from threading import Thread
 
 # ==========================================
-# اطلاعات شما
+# اطلاعات شما (کاملاً درست)
 # ==========================================
 API_ID = 33477996
 API_HASH = '384036c640dbbdae538207e521689625'
@@ -20,7 +20,9 @@ TELEGRAM_BOT_TOKEN = '9006548885:AAFMOPNJamQFX_bCyPWj9puwxKrA2rs0o1s'
 RUBIKA_TOKEN = 'DAHIAD0ZJJOBYOXLQNDLYDQQTVALMKIANRABYXTNBSZDZOOOHOAOGYDYUMCASNXS'
 RUBIKA_CHAT_ID = '@storiScaryyy'
 CAPTION_TEXT = "داستان ترسناک ☠️😱\n🆔 @storiScaryyy"
-SESSION_STRING = "1BJwap1sBuy9Z6k41Rra2gFV3wehW2E3DD8w298P4kittHPoUzj8NFDmxO2bWKFryvkxosqKd5Kzg478FWBLg9isV_XXq6t963k1L0NZEWJpmmtviRqGrSt_6ioNy3UWFzK5zyrJSuLe7GovJcXMxL9cmlpOz4_3NTgo3V_a34yMUJtsdG6IYg9lqk_yCXMUqa-88G03wZplaCNh9pYHN8NZN58sb1gZ_GbxxXPRbyUdX47dBctAaYHU45zsf0mv7Emgd_QYzsjaC3INpHF8S7SLwElpKnf5F-GM4AscXZAsy-hSKJjhe51pD9t0NdcfJ89wCZqtvPuB_jn8wLpTIJFZk1W3p0="
+
+# ✅ کد سشن نهایی شما (بدون هیچ نقصی)
+SESSION_STRING = "1BJWap1sBu5tyX04o_FQdtJjCiCyk68J66J-xGhvEQM5gJJ_Q0H6TFdsjVTDrfPJiof4Ai6LLcWClifttSZXoVenkJNzVsRcjb8ugakcCslZ0kQHmH-6-Pz6o5If2wLROnOlNUjHzqb0Ohl4rpG-6V3YHGpy7ne2wze7vn-V0fKV6rDAhmtEaBiGcfLAiUFEZLrJrq3GgrXkSnH9oRLpFbDQmZY5pOeHyUi0CBAFHPHl2_9-OCIC-WJiyoLCqfo39LaNuL7656R47YvqHRiU4z5ofg1bF8sLNw46B70UqbDasvkEsA0Y4aIzQEjscrZs8m91Fq8C-DlKekVi2rPEzD9FmjkamkVo="
 
 # ==========================================
 # وب‌سرور برای زنده نگه داشتن Render
@@ -122,7 +124,6 @@ async def process_channel(channel, client, rubika_bot, force_run=False):
                             caption_to_send += f"\n\n📝 {translated_text[:100]}..."
                             
                         try:
-                            # پارامتر type به صورت پیش‌فرض File در نظر گرفته می‌شود
                             rubika_bot.send_file(RUBIKA_CHAT_ID, file_path, caption=caption_to_send)
                             await client.send_file('me', file_path, caption=caption_to_send)
                             save_stat(channel, 'uploaded')
@@ -195,7 +196,7 @@ async def main():
     bot_client = TelegramClient('bot_session', API_ID, API_HASH)
     await bot_client.start(bot_token=TELEGRAM_BOT_TOKEN)
     
-    rubika_bot = BotClient(RUBIKA_TOKEN) # اصلاح شده
+    rubika_bot = BotClient(RUBIKA_TOKEN) 
     
     me = await bot_client.get_me()
     if not get_setting('owner_id'):
@@ -308,5 +309,5 @@ async def main():
     await bot_client.run_until_disconnected()
 
 if __name__ == '__main__':
-    keep_alive() # روشن کردن وب‌سرور
+    keep_alive() 
     asyncio.run(main())
