@@ -1,3 +1,4 @@
+
 import asyncio
 import os
 import sqlite3
@@ -11,17 +12,17 @@ from flask import Flask
 from threading import Thread
 
 # ==========================================
-# اطلاعات شما (کاملاً درست)
+# اطلاعات شما (توکن جدید جایگذاری شد)
 # ==========================================
 API_ID = 33477996
 API_HASH = '384036c640dbbdae538207e521689625'
 PHONE = '+989379123389'
-TELEGRAM_BOT_TOKEN = '9006548885:AAFMOPNJamQFX_bCyPWj9puwxKrA2rs0o1s'
+TELEGRAM_BOT_TOKEN = '9006548885:AAHQ9XApLWz2VLMt7S591YDZLo03c-z4Pu8' 
 RUBIKA_TOKEN = 'DAHIAD0ZJJOBYOXLQNDLYDQQTVALMKIANRABYXTNBSZDZOOOHOAOGYDYUMCASNXS'
 RUBIKA_CHAT_ID = '@storiScaryyy'
 CAPTION_TEXT = "داستان ترسناک ☠️😱\n🆔 @storiScaryyy"
 
-# ✅ کد سشن نهایی شما (بدون هیچ نقصی)
+# کد سشن شما
 SESSION_STRING = "1BJWap1sBu5tyX04o_FQdtJjCiCyk68J66J-xGhvEQM5gJJ_Q0H6TFdsjVTDrfPJiof4Ai6LLcWClifttSZXoVenkJNzVsRcjb8ugakcCslZ0kQHmH-6-Pz6o5If2wLROnOlNUjHzqb0Ohl4rpG-6V3YHGpy7ne2wze7vn-V0fKV6rDAhmtEaBiGcfLAiUFEZLrJrq3GgrXkSnH9oRLpFbDQmZY5pOeHyUi0CBAFHPHl2_9-OCIC-WJiyoLCqfo39LaNuL7656R47YvqHRiU4z5ofg1bF8sLNw46B70UqbDasvkEsA0Y4aIzQEjscrZs8m91Fq8C-DlKekVi2rPEzD9FmjkamkVo="
 
 # ==========================================
